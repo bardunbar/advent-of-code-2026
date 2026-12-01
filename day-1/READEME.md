@@ -1,0 +1,4 @@
+﻿# Day One
+---
+
+https://adventofcode.com/2026/day/1
