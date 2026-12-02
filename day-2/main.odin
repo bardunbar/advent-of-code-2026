@@ -6,7 +6,6 @@ import "core:strings"
 
 WAYPOINT_COUNT :int: 6
 WAYPOINTS :[WAYPOINT_COUNT]u8: {'r', 'o', 'y', 'g', 'b', 'v'}
-WAYPOINT_INDEX :[WAYPOINT_COUNT]int: {0, 5, 4, 3, 2, 1}
 
 get_current_waypoint_index :: proc(idx: int) -> int {
     return idx % WAYPOINT_COUNT
@@ -63,6 +62,8 @@ main :: proc() {
     fmt.printfln("Part 1 - Program Distance: %[0]d", position)
 
     position = 0
+    // Increments when skipping to the next instruction, represents the inefficient partial jump when first moving to
+    // the next command, accumulates across multiple skipped commands until consumed.
     offset := 0
     for instruction_count in program_counts {
         if instruction_count > 0 {
